@@ -82,6 +82,7 @@
 
 .map {
   position: relative;
+  isolation: isolate;
   width: 100%;
   height: 300px;
   overflow: hidden;
@@ -89,21 +90,6 @@
   border-radius: calc(var(--ui-scale) * 15px);
   background: #e8eee7;
   box-shadow: var(--sp-neo-inset);
-}
-
-.map svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.map::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: var(--sp-neo-inset);
-  pointer-events: none;
 }
 
 @media (max-width: 1199.98px) {
