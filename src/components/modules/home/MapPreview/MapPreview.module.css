@@ -94,19 +94,86 @@
     inset -5px -5px 15px rgba(255, 255, 255, 0.8);
 }
 
-.footer {
+.mapActions {
+  position: absolute;
+  z-index: 500;
+  top: calc(var(--ui-scale) * 12px);
+  right: calc(var(--ui-scale) * 12px);
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: calc(var(--ui-scale) * 15px);
+  gap: calc(var(--ui-scale) * 8px);
+}
+
+.locationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ui-scale) * 38px);
+  height: calc(var(--ui-scale) * 38px);
+  padding: 0;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--green);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: calc(var(--ui-scale) * 11px);
+  box-shadow: var(--sp-neo-raised);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.locationButton svg {
+  width: calc(var(--ui-scale) * 19px);
+  height: calc(var(--ui-scale) * 19px);
+}
+
+.locationButton:hover {
+  background: var(--mint);
+  color: var(--green2);
+}
+
+.locationButton:active {
+  transform: scale(0.94);
+}
+
+.locationButton:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.locationButton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.locationButton:disabled svg {
+  animation: locationLoading 1.4s ease-in-out infinite;
+}
+
+.locationButton.active,
+.locationButton.active:hover {
+  background: var(--green);
+  color: #ffffff;
+  border-color: var(--green);
+  box-shadow: var(--sp-neo-inset);
+}
+
+.footer {
+  width: 100%;
+  min-width: 0;
   margin-top: calc(var(--ui-scale) * 12px);
 }
 
-.description {
-  margin: 0;
-  color: var(--muted);
-  font-size: calc(var(--font-scale) * 9px);
-  line-height: 1.8;
+@keyframes locationLoading {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -136,10 +203,6 @@
   .map {
     height: 290px;
   }
-
-  .footer {
-    gap: 12px;
-  }
 }
 
 @media (max-width: 767.98px) {
@@ -149,16 +212,16 @@
     -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
 
-  .map {
-    height: 245px;
-  }
-
   .header {
     margin-bottom: 12px;
   }
 
+  .map {
+    height: 245px;
+  }
+
   .footer {
-    gap: 10px 14px;
+    margin-top: 10px;
   }
 }
 
@@ -175,12 +238,19 @@
     height: 220px;
   }
 
-  .description {
-    font-size: calc(var(--font-scale) * 8px);
+  .mapActions {
+    top: 10px;
+    right: 10px;
+    gap: 7px;
+  }
+
+  .locationButton {
+    width: 36px;
+    height: 36px;
   }
 
   .footer {
-    gap: 9px;
+    margin-top: 9px;
   }
 }
 
@@ -202,13 +272,38 @@
     height: 200px;
   }
 
-  .description {
-    font-size: calc(var(--font-scale) * 7px);
+  .mapActions {
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .locationButton {
+    width: 34px;
+    height: 34px;
+  }
+
+  .locationButton svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .footer {
+    margin-top: 8px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .container {
+  .container,
+  .locationButton {
     transition: none;
+  }
+
+  .locationButton:active {
+    transform: none;
+  }
+
+  .locationButton:disabled svg {
+    animation: none;
   }
 }
