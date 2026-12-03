@@ -1,3 +1,4 @@
+
 "use client";
 
 import { LuArrowLeft, LuRotateCcw } from "react-icons/lu";
@@ -7,8 +8,7 @@ import { useState } from "react";
 import styles from "./RoutingForm.module.css";
 
 export default function RoutingForm({ children }) {
-
-  const [showResult , setShowResult] = useState(false);
+  const [showResult, setShowResult] = useState(false);
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -103,8 +103,12 @@ export default function RoutingForm({ children }) {
             <select
               id="priority"
               name="priority"
-              defaultValue="time"
+              defaultValue="combined"
             >
+              <option value="combined">
+                ترکیبی (پیشنهادی)
+              </option>
+
               <option value="time">
                 کمترین زمان رسیدن
               </option>
